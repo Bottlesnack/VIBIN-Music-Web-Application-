@@ -1,0 +1,80 @@
+[
+  {
+    "id": "jam-starter-1",
+    "title": "Neon Pulse Flip",
+    "artist": "Kairo Vance × Lina Sora",
+    "genre": "MY JAMS Mashup",
+    "bpm": 125,
+    "musicalKey": "Am / Cm",
+    "durationSec": 196,
+    "coverUrl": "/src/assets/images/cover_my_jams_1797435169391.jpg",
+    "accentColor": "cyan",
+    "synthPreset": {
+      "rootMidi": 45,
+      "scale": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        10
+      ],
+      "bassPattern": [
+        0,
+        0,
+        5,
+        5,
+        3,
+        3,
+        7,
+        5
+      ],
+      "leadPattern": [
+        7,
+        12,
+        10,
+        7,
+        5,
+        7,
+        3,
+        5
+      ],
+      "kickStyle": "four-on-floor",
+      "waveform": "sawtooth"
+    },
+    "isJam": true,
+    "mashupRecipe": {
+      "deckA": {
+        "trackId": "vibin-neon-drift",
+        "gain": 0.92,
+        "eqLow": 2,
+        "eqMid": 0,
+        "eqHigh": -1,
+        "filterCutoff": 0.9,
+        "stems": {
+          "drums": true,
+          "bass": true,
+          "melody": false
+        }
+      },
+      "deckB": {
+        "trackId": "vibin-midnight-pulse",
+        "gain": 0.88,
+        "eqLow": -6,
+        "eqMid": 2,
+        "eqHigh": 3,
+        "filterCutoff": 0.95,
+        "stems": {
+          "drums": false,
+          "bass": false,
+          "melody": true
+        }
+      },
+      "crossfader": 0,
+      "masterBpm": 125,
+      "echoMix": 0.2
+    },
+    "createdAt": "2026-12-16T00:00:00.000Z"
+  }
+]

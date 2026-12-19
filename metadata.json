@@ -1,0 +1,6 @@
+{
+  "name": "VIBIN",
+  "description": "Neon-lit music streaming platform with real-time Listen Together playback sync, an in-browser DJ mashup mixer, and a custom MY JAMS playlist.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

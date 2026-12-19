@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #050204;
+    color: #f8f1f2;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Light Neonish Red & Black Ambient Canvas (radial glows + subtle grid layered together) */
+.vibin-neon-canvas {
+  background-color: #060103;
+  background-image:
+    linear-gradient(to right, rgba(255, 77, 105, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 56, 86, 0.055) 1px, transparent 1px),
+    radial-gradient(circle at 12% 10%, rgba(255, 68, 98, 0.36) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(255, 42, 74, 0.3) 0%, transparent 44%),
+    radial-gradient(circle at 50% 85%, rgba(255, 88, 114, 0.28) 0%, transparent 48%),
+    linear-gradient(180deg, rgba(34, 7, 13, 0.85) 0%, rgba(7, 2, 4, 0.96) 100%);
+  background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: scroll, scroll, fixed, fixed, fixed, fixed;
+}
+
+.vibin-grid-overlay {
+  /* Grid lines are layered directly inside .vibin-neon-canvas so gradients stay visible */
+}
+
+/* Signature Popping Icon Effect on Hover AND Click */
+@keyframes vibinIconPopBurst {
+  0% {
+    transform: scale(0.82) rotate(0deg);
+  }
+  45% {
+    transform: scale(1.36) translateY(-3px) rotate(-6deg);
+  }
+  75% {
+    transform: scale(0.96) translateY(0px) rotate(2deg);
+  }
+  100% {
+    transform: scale(1.16) translateY(-1px) rotate(0deg);
+  }
+}
+
+@layer components {
+  .tool-btn {
+    transition:
+      transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .tool-btn .tool-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      transform 210ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      color 160ms ease;
+    will-change: transform;
+  }
+
+  .tool-btn:hover .tool-icon,
+  .tool-btn:focus-visible .tool-icon,
+  .tool-btn[data-neon='magenta']:hover .tool-icon,
+  .tool-btn[data-neon='magenta']:focus-visible .tool-icon,
+  .tool-btn[data-neon='lime']:hover .tool-icon,
+  .tool-btn[data-neon='lime']:focus-visible .tool-icon,
+  .tool-btn[data-neon='violet']:hover .tool-icon,
+  .tool-btn[data-neon='violet']:focus-visible .tool-icon {
+    transform: scale(1.24) translateY(-2px) rotate(-5deg);
+  }
+
+  .tool-btn:active .tool-icon {
+    transform: scale(0.84) translateY(1px);
+  }
+
+  .tool-btn.is-popped .tool-icon {
+    animation: vibinIconPopBurst 340ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  /* Clean crisp solid white primary buttons (no neon glow) */
+  .neon-white-btn {
+    background-color: #ffffff;
+    color: #080204;
+    border: 1px solid #ffffff;
+  }
+  .neon-white-btn:hover {
+    background-color: #f1f1f1;
+  }
+}
+
+/* Clean crisp white range sliders */
+input[type='range'].neon-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].neon-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+input[type='range'].neon-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 2px solid #080204;
+  transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+input[type='range'].neon-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.22);
+}
+
+input[type='range'].neon-slider.magenta::-webkit-slider-thumb {
+  background: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-btn,
+  .tool-btn .tool-icon,
+  .tool-btn.is-popped .tool-icon {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
